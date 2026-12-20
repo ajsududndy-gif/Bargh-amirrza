@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d14">
+<title>برق تخصصی امیر</title>
+<style>
+@font-face{font-family:VazirLocal;src:local("Vazirmatn"),local("Vazir"),local("Tahoma")}
+:root{--bg:#080c12;--panel:#111923;--panel2:#172330;--line:#263746;--blue:#1688ff;--cyan:#32c5ff;--orange:#ff9800;--text:#f2f6fa;--muted:#9aabba;--green:#28c78a;--red:#ff5d68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#102b48 0,transparent 34%),var(--bg);color:var(--text);font-family:VazirLocal,Tahoma,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:18px 17px 15px;background:linear-gradient(125deg,#101d2c,#0b111a 65%);border-bottom:1px solid #20384b;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:53px;height:53px;border-radius:16px;background:linear-gradient(145deg,#126dd2,#07345f);display:grid;place-items:center;box-shadow:0 6px 24px #087eff33;border:1px solid #3aa4ff55;font-size:28px}.brand h1{font-size:20px;margin:0;font-weight:900}.brand small{color:#8eabc4;font-size:11px;letter-spacing:.3px}.brand-right{margin-right:auto;text-align:left;color:var(--cyan);font-size:11px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.hero{background:linear-gradient(120deg,#102b47,#0c1723 72%);border:1px solid #214565;border-radius:22px;padding:20px;position:relative;overflow:hidden;box-shadow:0 12px 35px #0005}.hero:after{content:"🚘";position:absolute;left:15px;top:10px;font-size:68px;opacity:.13;transform:rotate(-12deg)}.hero .eyebrow{color:#76c8ff;font-size:12px}.hero h2{margin:7px 0;font-size:23px}.hero p{margin:0;color:#a9bfd1;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 10px}.stat b{display:block;font-size:22px;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}.section-title h3{margin:0;font-size:15px}.muted{color:var(--muted)}.small{font-size:11px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:linear-gradient(145deg,#172635,#101923);border:1px solid #2a4052;color:var(--text);border-radius:17px;padding:16px;text-align:right;min-height:90px}.tile .ico{font-size:24px;display:block;margin-bottom:6px}.tile b{font-size:13px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px}.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.name{font-weight:800}.sub{color:var(--muted);font-size:11px;margin-top:4px}.pill{border-radius:30px;background:#123452;color:#7acaff;padding:5px 9px;font-size:10px;white-space:nowrap}.btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#1688ff,#0860b8);color:white;font-weight:700;box-shadow:0 5px 14px #087eff25}.btn.orange{background:linear-gradient(135deg,#ffad20,#e87500);color:#17120a}.btn.ghost{background:#172431;border:1px solid #355064;color:#d9e9f6;box-shadow:none}.btn.danger{background:#3a1c24;border:1px solid #71313c;color:#ff9aa1;box-shadow:none}.btn.full{width:100%}.btn.sm{padding:7px 10px;font-size:11px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+input,select,textarea{width:100%;background:#0b121a;color:var(--text);border:1px solid #304252;border-radius:12px;padding:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1688ff1b}textarea{min-height:105px;resize:vertical}label{display:block;color:#aabaca;font-size:11px;margin:12px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.fullcol{grid-column:1/-1}.check{display:flex;align-items:center;gap:8px;font-size:11px;color:#c4d2df}.check input{width:auto;accent-color:var(--blue)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0d151eeb;backdrop-filter:blur(14px);border-top:1px solid #263746;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:8}nav button{background:none;border:0;color:#8093a4;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:55px}nav button span{font-size:20px}nav button.active{color:#49b6ff}
+.view{display:none}.view.active{display:block}.empty{text-align:center;padding:35px 10px;color:var(--muted)}.empty strong{display:block;font-size:28px;margin-bottom:8px}.search{margin-bottom:12px}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toolbar input{flex:1}
+.modalback{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:12px}.modalback.show{display:flex}.modal{width:min(700px,100%);max-height:92vh;overflow:auto;background:#111b26;border:1px solid #34516a;border-radius:22px;padding:17px;box-shadow:0 20px 70px #0009}.modalhead{display:flex;align-items:center;justify-content:space-between}.modalhead h3{margin:0}.x{background:#263746;color:white;border:0;border-radius:9px;padding:6px 11px}.notice{background:#132a3c;border:1px solid #245477;color:#a9dfff;border-radius:13px;padding:11px;font-size:11px;line-height:1.9;margin:12px 0}.dangertext{color:#ff9aa1}.foot{text-align:center;color:#71869a;font-size:10px;line-height:2;margin:25px 0 8px}.divider{height:1px;background:#263746;margin:14px 0}
+@media(min-width:650px){main{padding-top:22px}.quick{grid-template-columns:repeat(4,1fr)}.modalback{align-items:center}.stats{gap:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⚡</div><div><h1>برق تخصصی امیر</h1><small>مرکز تخصصی برق و الکترونیک خودرو</small></div><div class="brand-right">AUTO<br>CLINIC</div></div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="eyebrow">پنل مدیریت مشتریان و خدمات خودرو</div><h2>به برق تخصصی امیر خوش آمدید</h2><p>مدیریت مشتری‌ها، سوابق تعمیرات و یادآوری سرویس‌ها در یک‌جا</p></div>
+ <div class="stats"><div class="stat"><b id="countAll">۰</b><span>کل مشتریان</span></div><div class="stat"><b id="countDue">۰</b><span>یادآوری‌های ثبت‌شده</span></div><div class="stat"><b id="countCars">۰</b><span>خودروهای ثبت‌شده</span></div></div>
+ <div class="section-title"><h3>دسترسی سریع</h3><span class="small muted">خدمات مدیریت</span></div>
+ <div class="quick">
+  <button class="tile" onclick="openCustomer()"><span class="ico">👤➕</span><b>ثبت مشتری جدید</b><small>ایجاد پرونده مشتری</small></button>
+  <button class="tile" onclick="showView('customers')"><span class="ico">🚘</span><b>فهرست مشتریان</b><small>مشاهده و ویرایش پرونده‌ها</small></button>
+  <button class="tile" onclick="showView('sms')"><span class="ico">✉️</span><b>ارسال پیامک</b><small>تکی یا گروهی</small></button>
+  <button class="tile" onclick="showView('reminders')"><span class="ico">🗓️</span><b>یادآوری سرویس</b><small>مراجعه‌های بعدی</small></button>
+ </div>
+ <div class="section-title"><h3>مراجعه‌های نزدیک</h3><button class="btn sm ghost" onclick="showView('reminders')">همه یادآوری‌ها</button></div>
+ <div id="homeReminders"></div>
+ <div class="foot">سازنده: امیررضا<br>۰۹۳۸۷۵۲۴۸۹۵　 |　 ۰۹۹۴۴۶۱۳۵۸۶</div>
+</section>
+<section id="customers" class="view">
+ <div class="section-title"><h3>👥 فهرست مشتریان</h3><button class="btn sm" onclick="openCustomer()">＋ مشتری جدید</button></div>
+ <div class="toolbar"><input id="searchBox" placeholder="جستجو با نام، موبایل، خودرو یا پلاک..." oninput="renderCustomers()"></div>
+ <div id="customerList"></div>
+</section>
+<section id="reminders" class="view">
+ <div class="section-title"><h3>🗓️ یادآوری تعمیرات</h3><span class="small muted">بر اساس تاریخ مراجعه بعدی</span></div>
+ <div id="reminderList"></div>
+</section>
+<section id="sms" class="view">
+ <div class="section-title"><h3>✉️ مرکز پیامک</h3><span class="pill">ارسال با پیام‌رسانک گوشی</span></div>
+ <div class="notice">متن پیامک را می‌توانی ویرایش کنی. برای ارسال، برنامه پیامک گوشی باز می‌شود و ارسال نهایی را خودت انجام می‌دهی. ارسال انبوه ممکن است به‌دلیل محدودیت گوشی یا اپراتور نیازمند چند مرحله باشد.</div>
+ <label>متن پیش‌فرض پیامک</label><textarea id="smsTemplate"></textarea>
+ <div class="actions"><button class="btn" onclick="saveTemplate()">ذخیره متن</button><button class="btn ghost" onclick="resetTemplate()">بازگشت به متن پیشنهادی</button></div>
+ <div class="divider"></div>
+ <div class="section-title"><h3>ارسال گروهی</h3><span class="small muted" id="selectedCount">۰ انتخاب شده</span></div>
+ <div class="actions"><button class="btn sm ghost" onclick="selectAll(true)">انتخاب همه</button><button class="btn sm ghost" onclick="selectAll(false)">لغو انتخاب</button></div>
+ <div id="smsRecipients"></div>
+ <button class="btn orange full" style="margin-top:12px" onclick="sendBulk()">✉️ آماده‌سازی پیامک برای انتخاب‌شده‌ها</button>
+ <div class="divider"></div><h3 style="font-size:14px">ارسال پیامک تکی</h3><div id="smsSingle"></div>
+</section>
+<section id="settings" class="view">
+ <div class="section-title"><h3>⚙️ تنظیمات و پشتیبان‌گیری</h3></div>
+ <div class="card"><b>اطلاعات مجموعه</b><p class="sub">برق تخصصی امیر · سازنده: امیررضا</p><p class="sub">۰۹۳۸۷۵۲۴۸۹۵</p><p class="sub">۰۹۹۴۴۶۱۳۵۸۶</p></div>
+ <div class="card"><b>پشتیبان‌گیری از اطلاعات</b><p class="sub">از اطلاعات مشتری‌ها یک فایل پشتیبان بگیر تا بتوانی آن را به گوشی دیگری منتقل کنی.</p><div class="actions"><button class="btn" onclick="backup()">⬇ دریافت فایل پشتیبان</button><label class="btn ghost" style="margin:0;display:inline-block">⬆ بازیابی پشتیبان<input type="file" accept="application/json" style="display:none" onchange="restore(event)"></label></div></div>
+ <div class="card"><b>حریم خصوصی</b><p class="sub">اطلاعات به‌صورت محلی در حافظه مرورگر همین دستگاه ذخیره می‌شود. برای حفظ اطلاعات، مرتب پشتیبان بگیر. با پاک‌کردن داده‌های مرورگر ممکن است اطلاعات حذف شود.</p></div>
+ <div class="card"><b>حذف اطلاعات</b><p class="sub dangertext">این کار همه پرونده‌های ذخیره‌شده را از این دستگاه پاک می‌کند.</p><button class="btn danger" onclick="clearData()">حذف همه اطلاعات</button></div>
+ <div class="foot">سازنده: امیررضا<br>تماس: ۰۹۳۸۷۵۲۴۸۹۵ · ۰۹۹۴۴۶۱۳۵۸۶</div>
+</section>
+</main>
+<nav>
+ <button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>خانه</button>
+ <button data-view="customers" onclick="showView('customers')"><span>👥</span>مشتریان</button>
+ <button data-view="reminders" onclick="showView('reminders')"><span>🗓️</span>یادآوری</button>
+ <button data-view="sms" onclick="showView('sms')"><span>✉️</span>پیامک</button>
+ <button data-view="settings" onclick="showView('settings')"><span>⚙️</span>تنظیمات</button>
+</nav>
+<div class="modalback" id="customerModal"><div class="modal"><div class="modalhead"><h3 id="modalTitle">ثبت مشتری جدید</h3><button class="x" onclick="closeModal()">✕</button></div>
+<form id="customerForm" onsubmit="saveCustomer(event)">
+<input type="hidden" id="cId">
+<div class="formgrid">
+<div class="fullcol"><label>نام و نام خانوادگی *</label><input id="cName" required placeholder="نام مشتری"></div>
+<div><label>شماره موبایل *</label><input id="cPhone" required inputmode="tel" placeholder="09xxxxxxxxx"></div>
+<div><label>نام خودرو</label><input id="cCar" placeholder="مثلاً پژو ۲۰۶"></div>
+<div><label>مدل / سال</label><input id="cModel" placeholder="مثلاً تیپ ۵ - ۱۳۹۸"></div>
+<div><label>شماره پلاک</label><input id="cPlate" placeholder="شماره پلاک"></div>
+<div class="fullcol"><label>شرح تعمیرات / خدمات</label><textarea id="cService" placeholder="مثلاً عیب‌یابی ECU، تعمیر سیم‌کشی..."></textarea></div>
+<div><label>تاریخ مراجعه بعدی (شمسی)</label><input id="cDue" placeholder="۱۴۰۵/۱۰/۱۵"></div>
+<div><label>تاریخ آخرین مراجعه</label><input id="cLast" placeholder="۱۴۰۵/۰۹/۲۹"></div>
+<div class="fullcol"><label class="check"><input type="checkbox" id="cConsent"> مشتری برای دریافت پیامک‌های یادآوری و اطلاع‌رسانی رضایت داده است.</label></div>
+</div>
+<div class="actions"><button class="btn" type="submit">ذخیره پرونده</button><button class="btn ghost" type="button" onclick="closeModal()">انصراف</button></div>
+</form></div></div>
+<div class="modalback" id="detailModal"><div class="modal"><div class="modalhead"><h3>پرونده مشتری</h3><button class="x" onclick="document.getElementById('detailModal').classList.remove('show')">✕</button></div><div id="detailBody"></div></div></div>
+<script>
+const KEY='barghAmirCustomersV1', TKEY='barghAmirSmsTemplate';
+const defaultTemplate='سلام وقت بخیر 🌹\nاز طرف برق تخصصی امیر\nزمان بررسی و سرویس خودروی شما رسیده است.\nبرای سرویس و عیب‌یابی در خدمت شما هستیم.\n📍 برق تخصصی امیر\n📞 09387524895';
+let customers=load(), selected=new Set();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(customers));renderAll()}
+function fa(n){return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function template(){return localStorage.getItem(TKEY)||defaultTemplate}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='sms')renderSms();if(v==='customers')renderCustomers();if(v==='reminders')renderReminders();window.scrollTo(0,0)}
+function openCustomer(id){const c=customers.find(x=>x.id===id);document.getElementById('customerForm').reset();document.getElementById('cId').value=c?.id||'';document.getElementById('modalTitle').textContent=c?'ویرایش پرونده مشتری':'ثبت مشتری جدید';['Name','Phone','Car','Model','Plate','Service','Due','Last'].forEach(k=>document.getElementById('c'+k).value=c?.[k.toLowerCase()]||'');document.getElementById('cConsent').checked=!!c?.consent;document.getElementById('customerModal').classList.add('show')}
+function closeModal(){document.getElementById('customerModal').classList.remove('show')}
+function saveCustomer(e){e.preventDefault();let id=document.getElementById('cId').value||String(Date.now());let obj={id,name:val('cName'),phone:val('cPhone'),car:val('cCar'),model:val('cModel'),plate:val('cPlate'),service:val('cService'),due:val('cDue'),last:val('cLast'),consent:document.getElementById('cConsent').checked};if(!/^09\d{9}$/.test(obj.phone.replace(/\s/g,''))){alert('شماره موبایل را به‌صورت ۰۹xxxxxxxxx وارد کن.');return}obj.phone=obj.phone.replace(/\s/g,'');let i=customers.findIndex(x=>x.id===id);if(i>=0)customers[i]=obj;else customers.unshift(obj);persist();closeModal();showView('customers')}
+function val(id){return document.getElementById(id).value.trim()}
+function renderCustomers(){let q=(document.getElementById('searchBox')?.value||'').trim().toLowerCase();let arr=customers.filter(c=>[c.name,c.phone,c.car,c.plate].join(' ').toLowerCase().includes(q));document.getElementById('customerList').innerHTML=arr.length?arr.map(c=>`<div class="card"><div class="row"><div class="grow"><div class="name">${esc(c.name)}</div><div class="sub">📞 ${esc(c.phone)} · 🚘 ${esc(c.car||'خودرو ثبت نشده')} ${esc(c.model||'')}</div><div class="sub">${c.due?'🗓️ مراجعه بعدی: '+esc(c.due):'بدون تاریخ یادآوری'} ${c.plate?'· پلاک: '+esc(c.plate):''}</div></div><span class="pill">${c.consent?'رضایت پیامک':'بدون رضایت'}</span></div><div class="actions"><button class="btn sm" onclick="showDetail('${c.id}')">پرونده</button><button class="btn sm ghost" onclick="openCustomer('${c.id}')">ویرایش</button><button class="btn sm ghost" onclick="sendOne('${c.id}')">پیامک</button><button class="btn sm danger" onclick="removeCustomer('${c.id}')">حذف</button></div></div>`).join(''):'<div class="empty"><strong>👤</strong>مشتری‌ای پیدا نشد.</div>'}
+function showDetail(id){let c=customers.find(x=>x.id===id);if(!c)return;document.getElementById('detailBody').innerHTML=`<h2>${esc(c.name)}</h2><p class="sub">📞 ${esc(c.phone)}</p><p>🚘 ${esc(c.car||'—')} ${esc(c.model||'')}</p><p>پلاک: ${esc(c.plate||'—')}</p><p>شرح خدمات: ${esc(c.service||'—')}</p><p>آخرین مراجعه: ${esc(c.last||'—')}</p><p>مراجعه بعدی: ${esc(c.due||'—')}</p><p>رضایت پیامک: ${c.consent?'ثبت شده':'ثبت نشده'}</p><div class="actions"><button class="btn" onclick="document.getElementById('detailModal').classList.remove('show');openCustomer('${c.id}')">ویرایش</button><button class="btn ghost" onclick="sendOne('${c.id}')">ارسال پیامک</button></div>`;document.getElementById('detailModal').classList.add('show')}
+function removeCustomer(id){if(confirm('این پرونده حذف شود؟')){customers=customers.filter(c=>c.id!==id);selected.delete(id);persist()}}
+function renderReminders(){let a=customers.filter(c=>c.due).sort((x,y)=>x.due.localeCompare(y.due));document.getElementById('reminderList').innerHTML=a.length?a.map(c=>`<div class="card row"><div class="grow"><b>${esc(c.name)}</b><div class="sub">${esc(c.car||'')} · ${esc(c.phone)}</div></div><span class="pill">🗓️ ${esc(c.due)}</span><button class="btn sm ghost" onclick="sendOne('${c.id}')">پیامک</button></div>`).join(''):'<div class="empty"><strong>🗓️</strong>هنوز یادآوری‌ای ثبت نشده است.</div>'}
+function renderSms(){document.getElementById('smsTemplate').value=template();document.getElementById('smsRecipients').innerHTML=customers.length?customers.map(c=>`<label class="check card" style="margin:7px 0"><input type="checkbox" ${selected.has(c.id)?'checked':''} onchange="toggleSelected('${c.id}',this.checked)" ${c.consent?'':'disabled'}><span style="flex:1">${esc(c.name)} · ${esc(c.phone)}</span>${c.consent?'<span class="pill">رضایت دارد</span>':'<span class="pill" style="color:#ff9aa1;background:#3a1c24">بدون رضایت</span>'}</label>`).join(''):'<div class="empty">ابتدا مشتری ثبت کن.</div>';document.getElementById('selectedCount').textContent=fa(selected.size)+' انتخاب شده';document.getElementById('smsSingle').innerHTML=customers.filter(c=>c.consent).map(c=>`<div class="card row"><div class="grow"><b>${esc(c.name)}</b><div class="sub">${esc(c.phone)}</div></div><button class="btn sm" onclick="sendOne('${c.id}')">ارسال پیامک</button></div>`).join('')||'<p class="sub">مشتری دارای رضایت پیامک وجود ندارد.</p>'}
+function toggleSelected(id,on){on?selected.add(id):selected.delete(id);document.getElementById('selectedCount').textContent=fa(selected.size)+' انتخاب شده'}
+function selectAll(on){selected=new Set(on?customers.filter(c=>c.consent).map(c=>c.id):[]);renderSms()}
+function saveTemplate(){localStorage.setItem(TKEY,document.getElementById('smsTemplate').value);alert('متن پیامک ذخیره شد.')}
+function resetTemplate(){document.getElementById('smsTemplate').value=defaultTemplate;saveTemplate()}
+function makeMessage(c){return template().replaceAll('{نام}',c.name).replaceAll('{خودرو}',c.car||'خودرو').replaceAll('{تاریخ}',c.due||'')}
+function sendOne(id){let c=customers.find(x=>x.id===id);if(!c)return;if(!c.consent){alert('برای این مشتری رضایت دریافت پیامک ثبت نشده است.');return}let url='sms:'+c.phone+'?body='+encodeURIComponent(makeMessage(c));location.href=url}
+function sendBulk(){let arr=customers.filter(c=>selected.has(c.id)&&c.consent);if(!arr.length){alert('مشتری دارای رضایت را انتخاب کن.');return}if(!confirm('برای '+fa(arr.length)+' مشتری پیامک گروهی آماده شود؟ برنامه پیامک گوشی باز می‌شود؛ ارسال نهایی با خودت است.'))return;let nums=arr.map(c=>c.phone).join(';');let body=encodeURIComponent(template().replaceAll('{نام}','مشتری گرامی').replaceAll('{خودرو}','خودروی شما').replaceAll('{تاریخ}',''));location.href='sms:'+nums+'?body='+body}
+function renderAll(){document.getElementById('countAll').textContent=fa(customers.length);document.getElementById('countDue').textContent=fa(customers.filter(c=>c.due).length);document.getElementById('countCars').textContent=fa(customers.filter(c=>c.car).length);let a=customers.filter(c=>c.due).slice(0,3);document.getElementById('homeReminders').innerHTML=a.length?a.map(c=>`<div class="card row"><div class="grow"><b>${esc(c.name)}</b><div class="sub">${esc(c.car||'')}</div></div><span class="pill">${esc(c.due)}</span></div>`).join(''):'<div class="card sub">یادآوری ثبت‌شده‌ای وجود ندارد.</div>';renderCustomers();renderReminders()}
+function backup(){let blob=new Blob([JSON.stringify({customers,template:template()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-bargh-takhasosi-amir.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.customers))throw 0;if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){customers=d.customers;localStorage.setItem(KEY,JSON.stringify(customers));if(d.template)localStorage.setItem(TKEY,d.template);renderAll();alert('بازیابی انجام شد.')}}catch(x){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+function clearData(){if(confirm('مطمئنی همه اطلاعات مشتری‌ها پاک شود؟')){customers=[];selected.clear();persist();alert('اطلاعات حذف شد.')}} 
+renderAll();
+</script>
+</body></html>
